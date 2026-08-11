@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Components PH</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            Tech Components PH
+        </div>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products..."
+        >
+
+        <button id="cartBtn">
+            🛒 Cart (<span id="cartCount">0</span>)
+        </button>
+    </header>
+
+    <nav>
+        <button onclick="filterProducts('all')">All</button>
+        <button onclick="filterProducts('arduino')">Arduino</button>
+        <button onclick="filterProducts('boards')">Boards</button>
+        <button onclick="filterProducts('accessories')">Accessories</button>
+    </nav>
+
+    <section class="hero">
+        <h1>Electronic Components Store</h1>
+        <p>
+            Arduino, ESP32, Raspberry Pi, Breadboards,
+            Sensors and more.
+        </p>
+
+        <button onclick="scrollToProducts()">
+            Shop Now
+        </button>
+    </section>
+
+    <main>
+
+        <h2>Featured Products</h2>
+
+        <div
+            class="products"
+            id="productsContainer"
+        >
+        </div>
+
+    </main>
+
+    <div
+        class="cart-panel"
+        id="cartPanel"
+    >
+
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+
+            <button id="closeCart">
+                ✕
+            </button>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-footer">
+
+            <h3>
+                Total:
+                ₱<span id="cartTotal">0</span>
+            </h3>
+
+            <button
+                class="checkout-btn"
+                onclick="openCheckout()"
+            >
+                Checkout
+            </button>
+
+        </div>
+
+    </div>
+
+    <div
+        class="modal"
+        id="checkoutModal"
+    >
+
+        <div class="checkout-box">
+
+            <button
+                class="close-modal"
+                onclick="closeCheckout()"
+            >
+                ✕
+            </button>
+
+            <h2>Checkout</h2>
+
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Full Name"
+            >
+
+            <input
+                type="text"
+                id="customerAddress"
+                placeholder="Address"
+            >
+
+            <input
+                type="text"
+                id="customerPhone"
+                placeholder="Phone Number"
+            >
+
+            <select id="paymentMethod">
+
+                <option value="">
+                    Select Payment Method
+                </option>
+
+                <option value="Cash on Delivery">
+                    Cash on Delivery
+                </option>
+
+                <option value="GCash">
+                    GCash
+                </option>
+
+            </select>
+
+            <button
+                class="place-order"
+                onclick="placeOrder()"
+            >
+                Place Order
+            </button>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>
+            © 2026 Tech Components PH
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
